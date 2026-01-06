@@ -1,0 +1,57 @@
+<mat-card>
+<div>
+    <h1>Detalhes do Funcionário</h1>
+</div>
+
+<div *ngIf="funcionario">
+    <form>
+        <div class="input-box">
+            <input type="hidden" value="{{funcionario.id}}" disabled>
+            <mat-form-field>
+                <mat-label>Nome:</mat-label>
+                <input matInput type="text" value="{{funcionario.nome}}" disabled>   
+            </mat-form-field>    
+        </div>
+        <div class="input-box">
+            <mat-form-field>
+            <mat-label>Sobrenome:</mat-label>
+            <input matInput type="text" value="{{funcionario.sobrenome}}" disabled> 
+            </mat-form-field>       
+        </div>
+        <div class="input-box">
+            <mat-form-field> 
+            <mat-label>Departamento:</mat-label>
+            <input matInput type="text" value="{{funcionario.departamento}}" disabled>     
+            </mat-form-field>   
+        </div>
+        <div class="input-box">
+            <mat-form-field>
+            <mat-label>Turno:</mat-label>
+            <input matInput type="text" value="{{funcionario.turno}}" disabled> 
+            </mat-form-field>       
+        </div>
+        <div class="input-box">
+            <mat-form-field>
+            <mat-label>Situação:</mat-label>
+            <input matInput type="text" value="{{funcionario.ativo ? 'Ativo' : 'Inativo'}}" disabled> 
+            </mat-form-field>       
+        </div>
+        <div class="input-box">
+            <mat-form-field>
+            <mat-label>Data de Criação:</mat-label>
+            <input matInput type="text" value="{{funcionario.dataDeCriacao}}" disabled>   
+            </mat-form-field>     
+        </div>
+        <div class="input-box">
+            <mat-form-field> 
+            <mat-label>Data de Alteração:</mat-label>
+            <input matInput type="text" value="{{funcionario.dataAlteracao}}" disabled>     
+            </mat-form-field>   
+        </div>
+        <div class="btn-box">
+            <button (click)="InativaFuncionario()" mat-raised-button color="warn">Inativar Funcionário</button>  
+            <button routerLink='' mat-raised-button>Voltar</button>
+        </div>
+    </form>
+</div>
+</mat-card>
